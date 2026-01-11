@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grade 3 T2W1 Reading Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 10px 0;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-top: 10px;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .pill-strong {
+      background: #d9ead3;
+      color: #38761d;
+    }
+
+    .pill-focus {
+      background: #fce5cd;
+      color: #b45f06;
+    }
+
+    .pill-weak {
+      background: #f4cccc;
+      color: #990000;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #666;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .stat-block {
+      flex: 1;
+    }
+
+    .legend {
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 4px 6px;
+      text-align: center;
+    }
+
+    th {
+      background: #f0f0f0;
+      font-weight: bold;
+    }
+
+    .heat-high {
+      background: #d9ead3;
+    }
+
+    .heat-mid {
+      background: #fff2cc;
+    }
+
+    .heat-low {
+      background: #f4cccc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+
+    .badge-above {
+      background: #d9ead3;
+      color: #38761d;
+    }
+
+    .badge-below {
+      background: #f4cccc;
+      color: #990000;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 4px 0 0 0;
+      font-size: 13px;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    .small {
+      font-size: 11px;
+      color: #777;
+    }
+
+    @media (max-width: 600px) {
+      canvas {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Grade 3 Reading Dashboard – T2 Week 1</h1>
+  <p class="subtitle">
+    Based on NAFS quiz data for the stories <strong>"The Quiet Helper"</strong> and <strong>"Finding Your Way with Maps"</strong>.
+  </p>
+
+  <!-- Top overview -->
+  <div class="grid">
+    <div class="card">
+      <h2>Overall Grade Summary</h2>
+      <div class="stat-value">63%</div>
+      <div class="stat-label">Grade-level average (T2W1 Reading)</div>
+      <div class="stat-row">
+        <div class="stat-block">
+          <div class="stat-value" style="font-size:18px;">49%</div>
+          <div class="stat-label">Grade 3 Green</div>
+          <span class="badge badge-below">Below grade avg</span>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value" style="font-size:18px;">75%</div>
+          <div class="stat-label">Grade 3 Purple</div>
+          <span class="badge badge-above">Above grade avg</span>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-block">
+          <div class="stat-value" style="font-size:18px;">55%</div>
+          <div class="stat-label">Grade 3 White</div>
+          <span class="badge badge-below">Below grade avg</span>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value" style="font-size:18px;">72%</div>
+          <div class="stat-label">Grade 3 Yellow</div>
+          <span class="badge badge-above">Above grade avg</span>
+        </div>
+      </div>
+      <p class="small">
+        Note: Green & White will need more reteach; Purple & Yellow can move faster but still need targeted inference/vocab work.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Class Comparison</h2>
+      <canvas id="classComparisonChart" height="180"></canvas>
+      <div class="legend">
+        <strong>Interpretation:</strong> Bars below 63% need additional support; above 63% can handle more challenge and extension.
+      </div>
+    </div>
+  </div>
+
+  <!-- Cross-grade strengths and focus -->
+  <div class="grid">
+    <div class="card">
+      <h2>Cross-Grade Strengths</h2>
+      <p class="subtitle">Areas where most classes performed relatively well.</p>
+      <span class="pill pill-strong">Literal retrieval (who, where, what)</span>
+      <span class="pill pill-strong">Main idea</span>
+      <span class="pill pill-strong">Theme</span>
+      <span class="pill pill-strong">Map purpose & map key</span>
+    </div>
+
+    <div class="card">
+      <h2>Cross-Grade Focus Areas</h2>
+      <p class="subtitle">Shared needs that should drive next week's planning.</p>
+      <span class="pill pill-focus">Inference (feelings, motives)</span>
+      <span class="pill pill-focus">Vocabulary in context</span>
+      <span class="pill pill-focus">Evidence-based questions</span>
+      <span class="pill pill-focus">Digital map features</span>
+    </div>
+  </div>
+
+  <!-- Class-specific cards -->
+  <div class="grid">
+    <!-- Grade 3 Green -->
+    <div class="card">
+      <h2>Grade 3 Green – 49%</h2>
+      <p class="subtitle">Needs the most support; below grade average.</p>
+      <h3>Strengths</h3>
+      <ul>
+        <li>Main idea and titles</li>
+        <li>Map purpose and location</li>
+        <li>Some theme and sequence understanding</li>
+      </ul>
+      <h3>Focus Next Week</h3>
+      <ul>
+        <li>Inference about feelings and motives</li>
+        <li>Vocabulary (synonyms & antonyms in context)</li>
+        <li>Evidence questions (“Which sentence shows…?”)</li>
+        <li>Digital maps vs hand-drawn maps</li>
+      </ul>
+    </div>
+
+    <!-- Grade 3 Purple -->
+    <div class="card">
+      <h2>Grade 3 Purple – 75%</h2>
+      <p class="subtitle">High-performing; can handle more challenge.</p>
+      <h3>Strengths</h3>
+      <ul>
+        <li>Literal retrieval</li>
+        <li>Theme and main idea</li>
+        <li>Map skills (purpose, key, use)</li>
+      </ul>
+      <h3>Focus Next Week</h3>
+      <ul>
+        <li>Inference (especially feelings & implied meanings)</li>
+        <li>Vocabulary nuance (synonym/antonym, shades of meaning)</li>
+        <li>Justifying answers with evidence from the text</li>
+      </ul>
+    </div>
+
+    <!-- Grade 3 White -->
+    <div class="card">
+      <h2>Grade 3 White – 55%</h2>
+      <p class="subtitle">Developing; just under grade average.</p>
+      <h3>Strengths</h3>
+      <ul>
+        <li>Basic retrieval (who/what/where)</li>
+        <li>Main idea and theme</li>
+        <li>Map purpose</li>
+      </ul>
+      <h3>Focus Next Week</h3>
+      <ul>
+        <li>Inference (feelings, lessons learned)</li>
+        <li>Vocabulary, especially antonyms</li>
+        <li>Digital map questions (very low this week)</li>
+        <li>Evidence-based questions</li>
+      </ul>
+    </div>
+
+    <!-- Grade 3 Yellow -->
+    <div class="card">
+      <h2>Grade 3 Yellow – 72%</h2>
+      <p class="subtitle">Strong overall; still with clear gaps.</p>
+      <h3>Strengths</h3>
+      <ul>
+        <li>Literal retrieval</li>
+        <li>Theme and main idea</li>
+        <li>Map skills</li>
+      </ul>
+      <h3>Focus Next Week</h3>
+      <ul>
+        <li>Inference (why a character acts or feels a certain way)</li>
+        <li>Vocabulary choices and opposites</li>
+        <li>Evidence questions (quote or point to proof)</li>
+        <li>Digital map advantages</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Optional heatmap: class average vs grade average -->
+  <div class="card">
+    <h2>Class Performance vs Grade Average</h2>
+    <p class="subtitle">Quick visual of where classes sit against the 63% grade-level average.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Class</th>
+          <th>Score</th>
+          <th>Difference from Grade Avg (63%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="heat-low">
+          <td>Grade 3 Green</td>
+          <td>49%</td>
+          <td>-14%</td>
+        </tr>
+        <tr class="heat-high">
+          <td>Grade 3 Purple</td>
+          <td>75%</td>
+          <td>+12%</td>
+        </tr>
+        <tr class="heat-mid">
+          <td>Grade 3 White</td>
+          <td>55%</td>
+          <td>-8%</td>
+        </tr>
+        <tr class="heat-high">
+          <td>Grade 3 Yellow</td>
+          <td>72%</td>
+          <td>+9%</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small">
+      Colour key: green = above average, yellow = close to average, red = significantly below.
+    </p>
+  </div>
+</div>
+
+<script>
+  // Data for class comparison bar chart (T2W1 Reading)
+  const ctx = document.getElementById('classComparisonChart').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['3 Green', '3 Purple', '3 White', '3 Yellow'],
+      datasets: [
+        {
+          label: 'T2W1 Reading % Correct',
+          data: [49, 75, 55, 72],
+          backgroundColor: [
+            'rgba(230, 145, 56, 0.8)',  // Green (low)
+            'rgba(112, 173, 71, 0.8)',  // Purple (high)
+            'rgba(255, 192, 0, 0.8)',   // White (mid-low)
+            'rgba(68, 114, 196, 0.8)'   // Yellow (high)
+          ],
+          borderColor: [
+            'rgba(230, 145, 56, 1)',
+            'rgba(112, 173, 71, 1)',
+            'rgba(255, 192, 0, 1)',
+            'rgba(68, 114, 196, 1)'
+          ],
+          borderWidth: 1
+        },
+        {
+          label: 'Grade-level Average (63%)',
+          data: [63, 63, 63, 63],
+          type: 'line',
+          borderColor: 'rgba(128, 128, 128, 0.9)',
+          borderWidth: 2,
+          fill: false,
+          pointRadius: 0,
+          borderDash: [5, 5]
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          display: true
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              if (context.dataset.type === 'line') {
+                return 'Grade average: 63%';
+              } else {
+                return context.raw + '%';
+              }
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100,
+          ticks: {
+            stepSize: 10
+          },
+          title: {
+            display: true,
+            text: '% Correct'
+          }
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>
